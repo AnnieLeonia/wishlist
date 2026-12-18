@@ -1,0 +1,20 @@
+name: Test Environment - Remove
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - master
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  remove:
+    uses: VictorWinberg/raspberry-pi-setup/.github/workflows/preview-remove.yml@main
+    with:
+      app: wishlist
+    secrets:
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
